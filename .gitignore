@@ -4,16 +4,22 @@ backend/.passport_secret
 *.db
 *.db.bak*
 backend/passports/
-backend/uploads/
+backend/uploads/*
+!backend/uploads/videos/
+backend/uploads/videos/*
+!backend/uploads/videos/qualitysaathi_launch_video.mp4
+!backend/uploads/videos/conveyor_continuous_inspection.mp4
+!backend/uploads/videos/pattu_weaving_himachal_h264.mp4
+!backend/uploads/videos/tant_saree_weaving_bengal.mp4
 
 # big or reproducible data (download / train locally, see DEMO.md)
 datasets/
-backend/ai/models/backbones/
+backend/ai/models/backbones/*
+!backend/ai/models/backbones/wrn50_2_layer1-3.pth
 backend/ai/benchmarks/_cache/
 
 # build and dependency output
 node_modules/
-frontend/dist/
 __pycache__/
 *.pyc
 

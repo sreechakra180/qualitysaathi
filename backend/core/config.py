@@ -19,7 +19,7 @@ class Settings(BaseSettings):
     # AI Models
     DETECTOR: str = "patchcore"   # "patchcore" (CNN features, ~0.5 s/image on CPU) or "knn" (lightweight)
     PATCHCORE_MODEL_PATH: str = str(BASE_DIR / "ai" / "models" / "patchcore_textile.npz")
-    PATCHCORE_WEIGHTS_PATH: str = str(BASE_DIR / "ai" / "models" / "backbones" / "wide_resnet50_2-95faca4d.pth")
+    PATCHCORE_WEIGHTS_PATH: str = str(BASE_DIR / "ai" / "models" / "backbones" / "wrn50_2_layer1-3.pth")
     NOMINAL_MODEL_PATH: str = str(BASE_DIR / "ai" / "models" / "nominal_textile.npz")
     YOLO_MODEL_PATH: str = str(BASE_DIR / "ai" / "models" / "yolo_defects.pt")
 

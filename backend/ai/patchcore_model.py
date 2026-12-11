@@ -34,7 +34,11 @@ STD = torch.tensor([0.229, 0.224, 0.225]).view(1, 3, 1, 1)
 def _load_backbone(weights_path: Path) -> torchvision.models.ResNet:
     net = torchvision.models.wide_resnet50_2(weights=None)
     state = torch.load(str(weights_path), map_location="cpu", weights_only=True)
-    net.load_state_dict(state)
+    # Only conv1..layer3 are used (layer2+layer3 features). A trimmed file without layer4/fc is accepted.
+    missing, unexpected = net.load_state_dict(state, strict=False)
+    bad = [k for k in missing if not (k.startswith("layer4") or k.startswith("fc"))]
+    if bad or unexpected:
+        raise RuntimeError(f"Backbone weights do not match (missing {bad[:3]}, unexpected {unexpected[:3]})")
     return net.eval()
 
 
