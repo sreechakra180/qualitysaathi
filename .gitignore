@@ -1,0 +1,24 @@
+# secrets and generated state
+backend/.passport_secret
+.env
+*.db
+*.db.bak*
+backend/passports/
+backend/uploads/
+
+# big or reproducible data (download / train locally, see DEMO.md)
+datasets/
+backend/ai/models/backbones/
+backend/ai/benchmarks/_cache/
+
+# build and dependency output
+node_modules/
+frontend/dist/
+__pycache__/
+*.pyc
+
+# tooling and non-project folders
+.agents/
+.claude/
+brag-output/
+brag_repo/

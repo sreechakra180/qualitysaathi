@@ -1,0 +1,139 @@
+{
+  "dataset": "AITEX (CC0), 7 fabrics, 4096x256 strips -> 256x256 tiles",
+  "model": "nominal-patch-knn-v1",
+  "split": "val",
+  "margin": 1.0,
+  "patch": 16,
+  "pooled": {
+    "good_tiles": 576,
+    "defective_tiles": 42,
+    "false_positive_rate": 0.015625,
+    "recall": 0.5238095238095238,
+    "missed_defect_rate": 0.47619047619047616,
+    "localisation_hit_rate": 0.42857142857142855,
+    "pooled_auroc_single_threshold_ratio": 0.8054315476190477
+  },
+  "per_fabric": {
+    "00": {
+      "good_tiles": 96,
+      "defective_tiles": 3,
+      "false_positive_rate": 0.010416666666666666,
+      "recall": 0.0,
+      "missed_defect_rate": 1.0,
+      "strong_reject_recall": 0.0,
+      "localisation_hit_rate": 0.0,
+      "auroc": 0.8888888888888888,
+      "tau": 5.1141123891847675
+    },
+    "01": {
+      "good_tiles": 96,
+      "defective_tiles": 17,
+      "false_positive_rate": 0.020833333333333332,
+      "recall": 1.0,
+      "missed_defect_rate": 0.0,
+      "strong_reject_recall": 0.23529411764705882,
+      "localisation_hit_rate": 0.9411764705882353,
+      "auroc": 1.0,
+      "tau": 3.6196356239617016
+    },
+    "02": {
+      "good_tiles": 96,
+      "defective_tiles": 5,
+      "false_positive_rate": 0.03125,
+      "recall": 0.6,
+      "missed_defect_rate": 0.4,
+      "strong_reject_recall": 0.4,
+      "localisation_hit_rate": 0.4,
+      "auroc": 0.9520833333333333,
+      "tau": 5.626555698869098
+    },
+    "03": {
+      "good_tiles": 96,
+      "defective_tiles": 15,
+      "false_positive_rate": 0.020833333333333332,
+      "recall": 0.13333333333333333,
+      "missed_defect_rate": 0.8666666666666667,
+      "strong_reject_recall": 0.0,
+      "localisation_hit_rate": 0.0,
+      "auroc": 0.7611111111111112,
+      "tau": 9.275312201815407
+    },
+    "04": {
+      "good_tiles": 96,
+      "defective_tiles": 1,
+      "false_positive_rate": 0.0,
+      "recall": 0.0,
+      "missed_defect_rate": 1.0,
+      "strong_reject_recall": 0.0,
+      "localisation_hit_rate": 0.0,
+      "auroc": 0.8125,
+      "tau": 8.12495083978576
+    },
+    "05": {
+      "good_tiles": 96,
+      "defective_tiles": 1,
+      "false_positive_rate": 0.010416666666666666,
+      "recall": 0.0,
+      "missed_defect_rate": 1.0,
+      "strong_reject_recall": 0.0,
+      "localisation_hit_rate": 0.0,
+      "auroc": 0.8645833333333334,
+      "tau": 4.037788745385761
+    },
+    "06": {
+      "note": "no defective tiles in this split"
+    }
+  },
+  "recall_by_defect_type": {
+    "broken end": {
+      "flagged": 1,
+      "tiles": 2,
+      "recall": 0.5
+    },
+    "broken pick": {
+      "flagged": 1,
+      "tiles": 10,
+      "recall": 0.1
+    },
+    "broken yarn": {
+      "flagged": 3,
+      "tiles": 3,
+      "recall": 1.0
+    },
+    "crease": {
+      "flagged": 0,
+      "tiles": 1,
+      "recall": 0.0
+    },
+    "cut selvage": {
+      "flagged": 1,
+      "tiles": 4,
+      "recall": 0.25
+    },
+    "knots": {
+      "flagged": 0,
+      "tiles": 1,
+      "recall": 0.0
+    },
+    "nep": {
+      "flagged": 1,
+      "tiles": 4,
+      "recall": 0.25
+    },
+    "weft crack": {
+      "flagged": 15,
+      "tiles": 15,
+      "recall": 1.0
+    },
+    "weft curling": {
+      "flagged": 0,
+      "tiles": 2,
+      "recall": 0.0
+    }
+  },
+  "caveats": [
+    "Lab imagery from an industrial rig, not smartphone photos on a shop floor.",
+    "Per-fabric models; model never saw a defect or a defect label.",
+    "Tile = 256x256 crop; AITEX masks are small, so tiles with <100 mask px are excluded."
+  ]
+}
