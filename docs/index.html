@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QualitySaathi AI: offline-first quality inspection and digital quality passport</title>
+<meta name="description" content="QualitySaathi AI helps small manufacturers detect fabric defects with AI, verify them with a supervisor, and prove quality to buyers with a tamper-evident QR passport. Team Samanvaya, GAVS Hackathon 2026.">
+<style>
+:root{--indigo:#1b2a4a;--indigo2:#2a3e6b;--saffron:#f2a33a;--paper:#f6f7fb;--ink:#1b2230;--muted:#5b6475;--line:#d9dde8;--green:#2f9e77;--red:#d9534f;--amber:#d98e04}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Calibri,"Segoe UI",system-ui,-apple-system,Arial,sans-serif;color:var(--ink);background:#fff;line-height:1.55;font-size:17px}
+h1,h2,h3{font-family:Cambria,Georgia,"Times New Roman",serif;color:var(--indigo);line-height:1.2;margin:0 0 .5em}
+h1{font-size:clamp(2.2rem,5vw,3.6rem)}
+h2{font-size:clamp(1.6rem,3vw,2.2rem)}
+h3{font-size:1.2rem}
+a{color:var(--indigo2)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+nav{position:sticky;top:0;z-index:5;background:rgba(27,42,74,.97);color:#fff}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:56px}
+nav b{font-family:Cambria,Georgia,serif;font-size:1.1rem}
+nav a{color:#dce3f2;text-decoration:none;margin-left:20px;font-size:.95rem}
+nav a:hover{color:var(--saffron)}
+.hero{background:var(--indigo);color:#fff;padding:64px 0 72px}
+.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}
+.hero h1{color:#fff;margin-bottom:.3em}
+.kicker{color:var(--saffron);font-weight:700;letter-spacing:.12em;font-size:.8rem;text-transform:uppercase;margin-bottom:14px}
+.hero p.lead{color:#dce3f2;font-size:1.2rem;max-width:34em}
+.tag{font-family:Cambria,Georgia,serif;font-style:italic;color:var(--saffron);font-size:1.25rem;margin:18px 0 26px}
+.btns a{display:inline-block;padding:12px 20px;border-radius:8px;text-decoration:none;font-weight:700;margin:0 10px 10px 0}
+.btn1{background:var(--saffron);color:var(--indigo)}
+.btn2{border:1.5px solid #8c9bbd;color:#fff}
+.shot{position:relative}
+.shot img{width:100%;border-radius:14px;display:block;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.pill{position:absolute;left:50%;bottom:-16px;transform:translateX(-50%);background:var(--red);color:#fff;font-weight:700;font-size:.9rem;padding:8px 16px;border-radius:999px;white-space:nowrap}
+.cap{color:#aeb7cc;font-size:.8rem;text-align:center;margin-top:30px}
+section{padding:64px 0}
+section.alt{background:var(--paper)}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:start}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:22px;box-shadow:0 2px 10px rgba(27,42,74,.06)}
+.card p{margin:.3em 0 0;color:var(--ink)}
+.num{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:var(--indigo);color:#fff;font-weight:700;margin-bottom:10px}
+.num.gate{background:var(--saffron);color:var(--indigo)}
+.bignum{font-family:Cambria,Georgia,serif;font-size:3rem;font-weight:700;color:var(--indigo);line-height:1}
+.muted{color:var(--muted)}
+.steps{display:grid;grid-template-columns:repeat(7,1fr);gap:10px;margin:26px 0 8px}
+.step{text-align:center;font-size:.92rem}
+.step .num{display:flex;margin:0 auto 8px}
+.step.gate b{color:var(--amber)}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.three figure{margin:0}
+.three img{width:100%;border-radius:10px;border:1px solid var(--line);display:block}
+.three figcaption{text-align:center;font-weight:700;color:var(--indigo);margin-top:8px}
+.chips{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.chip{color:#fff;font-weight:700;border-radius:999px;padding:6px 14px;font-size:.88rem}
+.bars .row{margin:16px 0}
+.bars .label{display:flex;justify-content:space-between;font-weight:700;margin-bottom:6px}
+.bar{height:26px;border-radius:6px;background:#e7eaf3;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:6px}
+.note{background:#fff7e8;border:1px solid #f0d9a8;border-radius:12px;padding:18px 22px}
+.note h3{color:var(--amber)}
+ul{padding-left:1.2em;margin:.4em 0}
+li{margin:.35em 0}
+.status{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.good h3{color:var(--green)}
+.next h3{color:var(--amber)}
+pre{background:var(--indigo);color:#e9eefb;border-radius:10px;padding:16px 18px;overflow:auto;font-size:.9rem;line-height:1.5}
+code{font-family:Consolas,"Courier New",monospace}
+.video{position:relative;padding-top:56.25%;border-radius:12px;overflow:hidden;background:#0e1730}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.video .ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#aeb7cc;text-align:center;padding:20px}
+footer{background:var(--indigo);color:#aeb7cc;padding:34px 0;font-size:.95rem}
+footer a{color:var(--saffron)}
+@media(max-width:820px){.hero .wrap,.grid2,.grid3,.three,.status{grid-template-columns:1fr}.steps{grid-template-columns:repeat(2,1fr)}nav a{margin-left:12px}.pill{font-size:.8rem}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><b>QualitySaathi AI</b><div><a href="#how">How it works</a><a href="#results">Results</a><a href="#status">Status</a><a href="#run">Run it</a><a href="https://github.com/sreechakra180/qualitysaathi">GitHub</a></div></div></nav>
+
+<header class="hero"><div class="wrap">
+  <div>
+    <div class="kicker">Tech4Bharat · GAVS Hackathon 2026 · Problem 4.2</div>
+    <h1>QualitySaathi AI</h1>
+    <p class="lead">Offline-first AI quality inspection and a digital quality passport for small manufacturers.</p>
+    <div class="tag">Detect defects. Prove quality. Unlock bigger markets.</div>
+    <div class="btns"><a class="btn1" href="#video">Watch the demo</a><a class="btn2" href="https://github.com/sreechakra180/qualitysaathi">View the code</a></div>
+    <div style="color:#aeb7cc;font-size:.95rem">Team Samanvaya · Mentor: Gurunath M N</div>
+  </div>
+  <div>
+    <div class="shot"><img src="assets/bbox.jpg" alt="Fabric photo with the defect highlighted by the AI"><span class="pill">REJECT candidate · supervisor verifies</span></div>
+    <div class="cap">Real output from our prototype (synthetic demo fabric)</div>
+  </div>
+</div></header>
+
+<section><div class="wrap">
+  <h2>Small units lose orders because quality can't be checked consistently, or proven</h2>
+  <div class="grid3" style="margin-top:26px">
+    <div class="card" style="background:var(--indigo);color:#fff;border:0"><div class="bignum" style="color:var(--saffron)">10–15%</div><p style="color:#fff">of defects slip past manual visual inspection.</p><p style="color:#aeb7cc;font-size:.85rem">Figure from the Problem 4.2 brief.</p></div>
+    <div class="card"><h3>Defects escape</h3><p>Inspection is done by eye, by whoever is free. Fatigue, bad lighting and product variation let defects through, and small units can't afford machine vision.</p></div>
+    <div class="card"><h3>Quality can't be proven</h3><p>Buyers want records and evidence. Small units have thin or missing ones, so even a good batch struggles to earn trust.</p></div>
+  </div>
+</div></section>
+
+<section class="alt" id="how"><div class="wrap">
+  <h2>One platform: detect the defect, then prove the quality</h2>
+  <div class="grid3" style="margin-top:22px">
+    <div class="card"><span class="num">1</span><h3>Smart inspection engine</h3><ul><li>Photo quality gate rejects blurry or dark shots</li><li>Learns from good fabric only: no defect library needed</li><li>Heatmap and box show where the defect is</li></ul></div>
+    <div class="card"><span class="num gate">2</span><h3>Human verification gate</h3><ul><li>AI proposes, the supervisor decides</li><li>Owner can't approve while flags are unverified</li><li>Uncertain cases are never auto-passed</li></ul></div>
+    <div class="card"><span class="num">3</span><h3>Digital quality passport</h3><ul><li>Every number comes from stored inspections</li><li>Signed QR record the buyer can scan</li><li>Any edit after approval is exposed</li></ul></div>
+  </div>
+  <div class="steps">
+    <div class="step"><span class="num">1</span><br>Register product</div>
+    <div class="step"><span class="num">2</span><br>Capture photo</div>
+    <div class="step"><span class="num">3</span><br>Quality gate</div>
+    <div class="step"><span class="num">4</span><br>AI inspection</div>
+    <div class="step gate"><span class="num gate">5</span><br><b>Supervisor verifies</b></div>
+    <div class="step"><span class="num">6</span><br>Batch report</div>
+    <div class="step gate"><span class="num gate">7</span><br><b>Owner approves</b></div>
+  </div>
+  <p class="muted">The two saffron steps are human checkpoints. They are enforced by the server, not only the screens.</p>
+</div></section>
+
+<section><div class="wrap">
+  <h2>What the inspector sees</h2>
+  <p class="muted">Real output of the running pipeline for one unit in demo batch QSA-1142, on synthetic demo fabric. It shows the workflow, not factory accuracy.</p>
+  <div class="three" style="margin-top:20px">
+    <figure><img src="assets/orig.jpg" alt="Captured photo"><figcaption>1  Captured photo</figcaption></figure>
+    <figure><img src="assets/heatmap.jpg" alt="PatchCore anomaly heatmap"><figcaption>2  PatchCore anomaly heatmap</figcaption></figure>
+    <figure><img src="assets/bbox.jpg" alt="Defect box for the supervisor"><figcaption>3  Defect box for the supervisor</figcaption></figure>
+  </div>
+  <div class="chips"><span class="chip" style="background:var(--green)">PASS · score below 1/3</span><span class="chip" style="background:var(--amber)">REVIEW · 1/3 to 2/3, supervisor checks</span><span class="chip" style="background:var(--red)">REJECT · above 2/3, flagged defect</span></div>
+</div></section>
+
+<section class="alt" id="results"><div class="wrap">
+  <h2>Measured on real fabric: 2.4× better defect recall than our first model</h2>
+  <p class="muted">AITEX public fabric dataset (CC0) · 7 fabrics · one model per fabric trained on defect-free strips only · sealed test set, run once.</p>
+  <div class="grid2" style="margin-top:20px">
+    <div class="card bars">
+      <div class="row"><div class="label"><span>Defects caught: hand-built baseline</span><span>19.5%</span></div><div class="bar"><i style="width:32.5%;background:#9aa6bf"></i></div></div>
+      <div class="row"><div class="label"><span>Defects caught: PatchCore</span><span>47.6%</span></div><div class="bar"><i style="width:79.3%;background:var(--indigo)"></i></div></div>
+      <div class="row"><div class="label"><span>False alarms: hand-built baseline</span><span>3.5%</span></div><div class="bar"><i style="width:5.8%;background:#9aa6bf"></i></div></div>
+      <div class="row"><div class="label"><span>False alarms: PatchCore</span><span>2.3%</span></div><div class="bar"><i style="width:3.8%;background:var(--indigo)"></i></div></div>
+      <p class="muted" style="font-size:.85rem;margin-bottom:0">Bars share one 0–60% scale. PatchCore flagged 39 of 82 defective tiles and about 13 of 576 good tiles.</p>
+    </div>
+    <div class="note">
+      <h3>Where it is weak, stated plainly</h3>
+      <ul><li>Thin broken-pick lines: 17 of 53 caught.</li><li>On the other fabrics recall is 79% (19 of 24 tiles), a small sample.</li><li>These are lab images, not yet factory phone photos.</li><li>Validation looked better (78.6% recall). We report the lower, sealed-test number.</li></ul>
+    </div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>A passport a buyer can trust</h2>
+  <div class="grid2" style="margin-top:14px">
+    <div>
+      <div class="chips" style="flex-direction:column;align-items:flex-start;margin-top:0">
+        <span class="chip" style="background:var(--green)">VERIFIED RECORD</span><span class="muted" style="margin-top:-6px">Matches the live inspection data.</span>
+        <span class="chip" style="background:var(--red)">RECORD CHANGED SINCE APPROVAL</span><span class="muted" style="margin-top:-6px">A verdict was edited after sign-off.</span>
+        <span class="chip" style="background:var(--amber)">PROVISIONAL, NOT YET OWNER APPROVED</span><span class="muted" style="margin-top:-6px">The batch is still open.</span>
+      </div>
+    </div>
+    <ul>
+      <li>Every count is derived from stored inspection rows. The demo batch shows 41 of 50 units inspected (82% coverage) and says so.</li>
+      <li>HMAC-SHA256 signature over the record, rebuilt from live data on every scan.</li>
+      <li>Editing a verdict after approval flips the scan to "changed". We tested it.</li>
+      <li>Inspection evidence, not a statutory certificate.</li>
+    </ul>
+  </div>
+</div></section>
+
+<section class="alt" id="status"><div class="wrap">
+  <h2>Where we are today</h2>
+  <div class="status" style="margin-top:14px">
+    <div class="card good"><h3>Working today</h3><ul><li>Capture, photo quality gate, PatchCore detection with heatmap and boxes</li><li>Supervisor verification and gated owner approval</li><li>Batch report with real coverage</li><li>Tamper-evident QR quality passport and buyer view</li><li>Rule-based quality agents and chat in 5 languages</li><li>Video inspection demo on sample footage</li></ul></div>
+    <div class="card next"><h3>Next</h3><ul><li>Real factory photos and benchmark (Bangalore pilot via our mentor's contacts)</li><li>Better on thin defects: higher-resolution tiles, EfficientAD</li><li>True offline: PWA with a sync queue (sync is simulated today)</li><li>Phone camera capture and login roles</li><li>Offline voice (voice needs internet today)</li><li>LLM assistant (agents are rule-based today)</li></ul></div>
+  </div>
+  <h3 style="margin-top:34px">What our mentor asked, and how we're answering it</h3>
+  <div class="three" style="margin-top:10px">
+    <div class="card"><b>Show how effective it is against existing methods</b><p class="muted">Benchmark on real factory fabric, compared with our baseline and manual checks.</p></div>
+    <div class="card"><b>Collect data from real factories</b><p class="muted">Factory pilot in Bangalore with industry owners our mentor will connect us to.</p></div>
+    <div class="card"><b>The system is only as good as the scanner</b><p class="muted">Test phone cameras and lighting on the factory floor and measure the effect.</p></div>
+  </div>
+</div></section>
+
+<section id="video"><div class="wrap">
+  <h2>Demo video</h2>
+  <div class="video" id="vbox"><div class="ph">Demo video is linked in our HackCulture submission.</div></div>
+</div></section>
+
+<section class="alt" id="run"><div class="wrap">
+  <h2>Run it yourself</h2>
+  <p>The full app needs Python and runs on a normal laptop with no GPU. The repository includes the model weights, sample videos and the built frontend.</p>
+<pre><code>git clone https://github.com/sreechakra180/qualitysaathi.git
+cd qualitysaathi/backend
+pip install -r requirements.txt
+python main.py</code></pre>
+  <p>Wait about 2–4 minutes on the first start while it creates the demo data, then open <code>http://localhost:8050</code>. This website is a showcase; the inspection app itself runs locally, which is the point of an offline-first design.</p>
+</div></section>
+
+<footer><div class="wrap">Team Samanvaya · GAVS Hackathon 2026 · Problem 4.2 · <a href="https://github.com/sreechakra180/qualitysaathi">github.com/sreechakra180/qualitysaathi</a><br>Results are from the AITEX lab dataset and a synthetic demo; they are not claims about factory performance.</div></footer>
+
+<script>
+// To show the demo video here, paste the YouTube video id (the part after v=) between the quotes.
+var DEMO_VIDEO_ID = "";
+if (DEMO_VIDEO_ID) {
+  document.getElementById("vbox").innerHTML = '<iframe src="https://www.youtube.com/embed/' + encodeURIComponent(DEMO_VIDEO_ID) + '" title="QualitySaathi AI demo" allowfullscreen></iframe>';
+}
+</script>
+</body>
+</html>

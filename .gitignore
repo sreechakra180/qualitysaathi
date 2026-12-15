@@ -28,3 +28,6 @@ __pycache__/
 .claude/
 brag-output/
 brag_repo/
+
+# private drafts
+SUBMISSION_ANSWERS.md
