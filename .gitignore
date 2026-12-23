@@ -31,3 +31,5 @@ brag_repo/
 
 # private drafts
 SUBMISSION_ANSWERS.md
+.venv/
+*.tmp

@@ -1,5 +1,20 @@
 # QualitySaathi AI
 
+<!-- demo:start -->
+[![Watch the demo of QualitySaathi AI](https://sreechakra180.github.io/project-videos/qualitysaathi/thumb.jpg)](https://sreechakra180.github.io/project-videos/qualitysaathi/)
+
+**[Watch the video](https://sreechakra180.github.io/project-videos/qualitysaathi/)** (2:58, AI voice) · **[MP4 file](https://sreechakra180.github.io/project-videos/qualitysaathi/video.mp4)** · [Architecture](./ARCHITECTURE.md) · [Narration script](./DEMO_SCRIPT.md)
+
+**Status:** Completed - live tested locally on demo data
+
+**Known limits**
+
+- On the AITEX benchmark PatchCore caught 47.6% of defect tiles with 2.3% false alarms
+- Demo batches use synthetic fabric; no factory phone photos tested yet
+- The offline sync screen is simulated
+<!-- demo:end -->
+
+
 **Offline-first AI quality inspection and a digital quality passport for small manufacturers.**
 Tech4Bharat GAVS Hackathon 2026 · Problem 4.2 · Team Samanvaya
 
