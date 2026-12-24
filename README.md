@@ -3,7 +3,7 @@
 <!-- demo:start -->
 [![Watch the demo of QualitySaathi AI](https://sreechakra180.github.io/project-videos/qualitysaathi/thumb.jpg)](https://sreechakra180.github.io/project-videos/qualitysaathi/)
 
-**[Watch the video](https://sreechakra180.github.io/project-videos/qualitysaathi/)** (2:58, AI voice) · **[MP4 file](https://sreechakra180.github.io/project-videos/qualitysaathi/video.mp4)** · [Architecture](./ARCHITECTURE.md) · [Narration script](./DEMO_SCRIPT.md)
+**[Watch the video](https://sreechakra180.github.io/project-videos/qualitysaathi/)** (2:53, AI voice) · **[MP4 file](https://sreechakra180.github.io/project-videos/qualitysaathi/video.mp4)** · [Architecture](./ARCHITECTURE.md) · [Narration script](./DEMO_SCRIPT.md)
 
 **Status:** Completed - live tested locally on demo data
 
